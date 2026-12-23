@@ -75,9 +75,32 @@ test('faculty IDs and author feeds are unique and appointments have valid years'
     assert.match(person.arxivId, /^[a-z0-9_]+$/);
     assert.ok(Number.isInteger(person.startYear) && person.startYear >= 1800);
     assert.ok(person.endYear === null || (Number.isInteger(person.endYear) && person.endYear >= person.startYear));
+    assert.ok(Array.isArray(person.adjunctAppointments));
+    for (const term of person.adjunctAppointments) {
+      assert.ok(term.department);
+      assert.notEqual('startYear' in term, 'confirmedYear' in term);
+      const firstYear = term.startYear ?? term.confirmedYear;
+      assert.ok(Number.isInteger(firstYear) && firstYear >= 1800);
+      assert.ok(term.endYear === null || (Number.isInteger(term.endYear) && term.endYear >= firstYear));
+    }
     assert.ok(person.name && person.department && person.portrait && person.group.name && person.group.description);
     assert.match(person.group.url, /^https:\/\//);
   }
+});
+
+test('adjunct appointments extend coverage on either side without filling gaps or repeating papers', () => {
+  const [paper] = parseFeed(atom, 'test_a_1');
+  const member = {
+    name: 'Author One', arxivId: 'test_a_1', startYear: 2017, endYear: 2020,
+    adjunctAppointments: [
+      { startYear: 2015, endYear: 2017 },
+      { confirmedYear: 2024, endYear: null },
+    ],
+  };
+  const years = [2013, 2014, 2016, 2017, 2021, 2022, 2023, 2025, 2030];
+  const papers = years.map(year => ({ ...paper, id: String(year), published: `${year}-01-01` }));
+  const result = selectPublications(papers, [member]);
+  assert.deepEqual(result.map(p => Number(p.id)), [2014, 2016, 2017, 2021, 2023, 2025, 2030]);
 });
 
 test('first posting year determines eligibility, including the full year on each side', () => {

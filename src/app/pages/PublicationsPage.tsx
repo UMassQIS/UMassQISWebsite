@@ -14,7 +14,7 @@ export default function PublicationsPage() {
   return (
     <ContentPage
       title={route.title}
-      description="Papers from the arXiv profiles of current and former QIS faculty, listed by first submission date. Each faculty member’s coverage includes the year before joining UMass and the year after leaving."
+      description="Papers from the arXiv profiles of current and former QIS faculty, listed by first submission date. Coverage includes regular and adjunct appointments at UMass, plus the calendar year before and after each appointment."
     >
       <Publications teaser={false} />
     </ContentPage>

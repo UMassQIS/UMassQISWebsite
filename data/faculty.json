@@ -2,12 +2,20 @@
   {
     "id": "krastanov",
     "name": "Stefan Krastanov",
-    "department": "CS & Physics",
+    "department": "CS",
     "portrait": "images/krastanov.jpeg",
     "startYear": 2022,
     "endYear": null,
+    "adjunctAppointments": [
+      {
+        "department": "Physics",
+        "confirmedYear": 2026,
+        "endYear": null
+      }
+    ],
     "yearSources": [
-      "https://blog.krastanov.org/staticprerenders/resume.html"
+      "https://blog.krastanov.org/staticprerenders/resume.html",
+      "https://www.umass.edu/physics/people/adjunct-faculty"
     ],
     "arxivId": "krastanov_s_1",
     "group": {
@@ -23,8 +31,17 @@
     "portrait": "images/robert_niffenegger.jpg",
     "startYear": 2021,
     "endYear": null,
+    "adjunctAppointments": [
+      {
+        "department": "Physics",
+        "startYear": 2021,
+        "endYear": null
+      }
+    ],
     "yearSources": [
-      "https://sites.google.com/view/robertniffenegger"
+      "https://sites.google.com/view/robertniffenegger",
+      "https://www.umass.edu/gateway/research/stories/trapped-ion-quantum-computing",
+      "https://www.umass.edu/physics/people/adjunct-faculty"
     ],
     "arxivId": "niffenegger_r_1",
     "group": {
@@ -40,9 +57,17 @@
     "portrait": "images/chen_wang.jpg",
     "startYear": 2016,
     "endYear": 2026,
+    "adjunctAppointments": [
+      {
+        "department": "Physics",
+        "confirmedYear": 2026,
+        "endYear": null
+      }
+    ],
     "yearSources": [
       "https://inspirehep.net/files/7e7b3c0bc70c826465421deeaf86ccdf#page=11",
-      "https://cqiqc.physics.utoronto.ca/news/recent-news/faculty-profile-chen-wang/"
+      "https://cqiqc.physics.utoronto.ca/news/recent-news/faculty-profile-chen-wang/",
+      "https://www.umass.edu/physics/people/adjunct-faculty"
     ],
     "arxivId": "wang_c_10",
     "group": {
@@ -58,6 +83,13 @@
     "portrait": "images/gayane_vardoyan.jpg",
     "startYear": 2023,
     "endYear": null,
+    "adjunctAppointments": [
+      {
+        "department": "CS",
+        "startYear": 2021,
+        "endYear": 2023
+      }
+    ],
     "yearSources": [
       "https://people.cs.umass.edu/~gvardoyan/CV/cv.pdf"
     ],
@@ -75,8 +107,21 @@
     "portrait": "images/rajveer_nehra.jpg",
     "startYear": 2024,
     "endYear": null,
+    "adjunctAppointments": [
+      {
+        "department": "Physics",
+        "startYear": 2024,
+        "endYear": null
+      },
+      {
+        "department": "CS",
+        "startYear": 2024,
+        "endYear": null
+      }
+    ],
     "yearSources": [
-      "https://www.umass.edu/engineering/news/branlard-and-nehra"
+      "https://www.umass.edu/engineering/news/branlard-and-nehra",
+      "https://www.umass.edu/physics/people/adjunct-faculty"
     ],
     "arxivId": "nehra_r_1",
     "group": {
@@ -92,8 +137,16 @@
     "portrait": "images/filip_rozpedek.jpg",
     "startYear": 2023,
     "endYear": null,
+    "adjunctAppointments": [
+      {
+        "department": "Physics",
+        "confirmedYear": 2026,
+        "endYear": null
+      }
+    ],
     "yearSources": [
-      "https://www.cics.umass.edu/news/cics-announces-five-new-faculty-hires-2022"
+      "https://www.cics.umass.edu/news/cics-announces-five-new-faculty-hires-2022",
+      "https://www.umass.edu/physics/people/adjunct-faculty"
     ],
     "arxivId": "rozpedek_f_1",
     "group": {
@@ -109,9 +162,17 @@
     "portrait": "images/romain_vasseur.jpg",
     "startYear": 2017,
     "endYear": 2024,
+    "adjunctAppointments": [
+      {
+        "department": "Physics",
+        "confirmedYear": 2026,
+        "endYear": null
+      }
+    ],
     "yearSources": [
       "https://www.umass.edu/physics/spotlights/romain-vasseur",
-      "https://sites.google.com/view/romain-vasseur/group"
+      "https://sites.google.com/view/romain-vasseur/group",
+      "https://www.umass.edu/physics/people/adjunct-faculty"
     ],
     "arxivId": "vasseur_r_1",
     "group": {
@@ -127,8 +188,16 @@
     "portrait": "images/don_towsley.jpg",
     "startYear": 1976,
     "endYear": null,
+    "adjunctAppointments": [
+      {
+        "department": "ECE",
+        "confirmedYear": 2026,
+        "endYear": null
+      }
+    ],
     "yearSources": [
-      "https://www.cics.umass.edu/about/directory/don-towsley"
+      "https://www.cics.umass.edu/about/directory/don-towsley",
+      "https://www.umass.edu/engineering/about/directory/donald-towsley"
     ],
     "arxivId": "towsley_d_1",
     "group": {

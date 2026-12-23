@@ -12,7 +12,7 @@ export default function PastMembersPage() {
   return (
     <ContentPage
       title={route.title}
-      description="Former faculty members of the quantum information science community at UMass Amherst."
+      description="Researchers who previously led groups at UMass Amherst. Some continue to serve as adjunct faculty."
     >
       <ResearchGroups past />
     </ContentPage>

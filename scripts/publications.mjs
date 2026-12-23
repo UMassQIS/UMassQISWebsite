@@ -87,15 +87,21 @@ function fullName(name) {
   return name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
+// A directory may confirm an active adjunct role without giving its start date.
+// Check each term separately so gaps between appointments stay out of scope.
+function coversYear({ startYear, confirmedYear, endYear }, year) {
+  return year >= (startYear ?? confirmedYear) - 1 && (endYear == null || year <= endYear + 1);
+}
+
 // A shared paper can be absent from one coauthor's feed. Keep every source
 // ID for initials and name variants, and recognize full names on other feeds.
 export function selectPublications(papers, members) {
   return papers.filter(paper => {
     const year = Number(paper.published.slice(0, 4));
     const names = new Set(paper.authors.map(fullName));
-    return members.some(({ name, arxivId, startYear, endYear }) =>
-      year >= startYear - 1 && (endYear == null || year <= endYear + 1)
-      && (paper.feedIds.includes(arxivId) || names.has(fullName(name))));
+    return members.some(member =>
+      (paper.feedIds.includes(member.arxivId) || names.has(fullName(member.name)))
+      && (coversYear(member, year) || member.adjunctAppointments?.some(term => coversYear(term, year))));
   });
 }
 

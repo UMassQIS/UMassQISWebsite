@@ -37,13 +37,15 @@ Use `toRelativePath(pathname, '/about#research-groups')` for internal links and 
 
 Keep one record per person in `data/faculty.json`. The array order determines the order on each page. The `id` serves as a stable HTML anchor. The record holds a portrait, department, arXiv author ID, and a `group` with its name, website and description. Keep the evidence for appointment dates in `yearSources`.
 
-Use the first and last calendar years of the regular UMass faculty appointment. For example, Vardoyan's regular appointment began in 2023 after an adjunct appointment, and Towsley joined UMass in 1976 before moving to CS. A current member has `endYear: null`. Setting the final year moves the group to Past Members once that year is reached. About links to that page outside the main navigation.
+Use the top-level `startYear` and `endYear` for regular UMass service. Set `endYear` to `null` while the appointment is active. Once the final year is reached, the group moves to Past Members even if an adjunct appointment continues. About links to that page outside the main navigation.
+
+List each adjunct appointment in `adjunctAppointments` with its department and years. Use an empty array for someone with no adjunct appointments. For example, Gayane Vardoyan's CS adjunct term ran from 2021 to 2023, when her regular appointment began. If a directory confirms an appointment but omits the start date, use `confirmedYear` in place of `startYear`. This year is the earliest verified year used for filtering and is never displayed as a start date.
 
 ## Publication updates
 
 `scripts/publications.mjs` requests the public arXiv author Atom feed for each `arxivId` in the faculty records. Coverage depends on what the authors list on arXiv. Each paper retains its source feeds so the same rules apply during offline builds.
 
-The importer merges revisions and shared papers by unversioned arXiv ID. It uses the original arXiv submission year, including the entire year before the appointment through the entire year after it. Current members have no upper cutoff. A paper qualifies if any faculty coauthor is eligible. A full name on another member's feed can also establish coauthorship, even if the paper is missing from the coauthor's own feed. The five most recent papers appear on the homepage.
+The importer merges revisions and shared papers by unversioned arXiv ID. It checks the original arXiv submission year against each regular and adjunct appointment separately, including the entire year before and after each term. Open appointments have no upper cutoff. A paper qualifies if any faculty coauthor is eligible. A full name on another member's feed can also establish coauthorship, even if the paper is missing from the coauthor's own feed. The five most recent papers appear on the homepage.
 
 - `npm run build:static` (also `npm run build`) refreshes the feeds and renders the site. If a feed is unavailable or malformed, it logs a warning and keeps the saved records for that feed.
 - `npm run publications -- --strict` requires every feed to succeed. Follow with `npm run render` to build exactly the retrieved data.

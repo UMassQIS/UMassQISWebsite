@@ -104,13 +104,19 @@ for (const file of files) {
   if (file === 'about/index.html' || file === 'past-members/index.html') {
     const past = file === 'past-members/index.html';
     const articles = tags('article');
-    for (const { id, name, startYear, endYear } of faculty) {
+    for (const { id, name, startYear, endYear, adjunctAppointments } of faculty) {
       const former = endYear !== null && endYear <= new Date().getFullYear();
       const card = articles.find(n => attr(n, 'id') === id);
       check(Boolean(card) === (former === past), `${file}: incorrect membership for ${name}`);
       if (card) {
         const years = `${startYear}–${former ? endYear : 'present'}`;
         check(text(card).includes(name) && text(card).includes(years), `${file}: missing ${name} or ${years}`);
+        for (const term of adjunctAppointments) {
+          const role = `adjunct in ${term.department}`;
+          const dates = term.startYear ? `${term.startYear}–${term.endYear ?? 'present'}` : '';
+          check(text(card).toLowerCase().includes(role.toLowerCase()) && text(card).includes(dates),
+            `${file}: missing ${role} ${dates} for ${name}`);
+        }
       }
     }
   }
