@@ -1,0 +1,43 @@
+{
+  "name": "umass-qis",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node scripts/publications.mjs --offline && vite",
+    "publications": "node scripts/publications.mjs",
+    "build": "npm run build:static",
+    "build:static": "npm run publications && npm run render",
+    "build:offline": "npm run publications -- --offline && npm run render",
+    "render": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && npm run check:site",
+    "typecheck": "node scripts/publications.mjs --offline --if-missing && tsc --noEmit",
+    "lint": "oxlint --react-plugin --jsx-a11y-plugin --deny-warnings src scripts tests vite.config.ts",
+    "test": "node --test tests/*.test.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "preview": "vite preview --host 127.0.0.1 --base /quantum/"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "lucide-react": "0.487.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fast-xml-parser": "^5.12.1",
+    "katex": "^0.19.1",
+    "oxlint": "^1",
+    "parse5": "^8",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,11 @@
+@import '@fontsource-variable/public-sans';
+
+body {
+  font-family: 'Public Sans Variable', system-ui, sans-serif;
+}
+
+h1, h2 {
+  font-weight: 900;
+  text-transform: uppercase;
+  text-wrap: balance;
+}

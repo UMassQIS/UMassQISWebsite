@@ -1,7 +1,10 @@
-__site/
-.DS_Store
-franklin
-franklin.pub
 node_modules/
+dist/
+dist-ssr/
+src/generated/
+*.log
+.DS_Store
+.vscode/
+# Ignored output from the previous Franklin checkout
+__site/
 Manifest.toml
-.vscode
