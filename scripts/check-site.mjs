@@ -1,12 +1,14 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { posix } from 'node:path';
 import { parse } from 'parse5';
+import faculty from '../data/faculty.json' with { type: 'json' };
+import { selectPublications } from './publications.mjs';
 
 const dist = 'dist/';
 const site = new URL(process.env.SITE_URL || 'https://www.umass.edu/quantum/');
 const papers = JSON.parse(readFileSync('src/generated/publications.json', 'utf8'));
 const routes = [
-  '', 'about/', 'people/', 'publications/', 'curriculum/', 'events/', 'seminars/', 'workshops/',
+  '', 'about/', 'past-members/', 'publications/', 'curriculum/', 'events/', 'seminars/', 'workshops/',
   '2024-qist-workshop/', '2025-quantumsavory-workshop/', 'hiring/', 'visit/',
 ];
 const redirects = new Map([
@@ -36,8 +38,10 @@ for (const path of readdirSync(dist, { recursive: true })) {
 for (const file of [...routes.map(r => r + 'index.html'), ...redirects.keys(), '404.html', 'sitemap.xml', 'robots.txt']) {
   check(files.has(file), `Missing dist/${file}`);
 }
+check(!files.has('people/index.html'), 'People has been consolidated into About');
 
 function checkPublications(articles) {
+  check(selectPublications(papers, faculty).length === papers.length, 'Paper outside faculty appointment years');
   check(papers.length && articles.length === papers.length, `Expected ${papers.length} papers, found ${articles.length}`);
   const byId = new Map(articles.map(article => [attr(article, 'id'), article]));
   for (const { id, doi } of papers) {
@@ -91,6 +95,25 @@ for (const file of files) {
     }
   }
   if (file === 'publications/index.html') checkPublications(tags('article'));
+  const pastURL = new URL('past-members/', site).href;
+  const linksToPast = n => n.tagName === 'a' && new URL(attr(n, 'href'), base).href === pastURL;
+  for (const nav of tags('nav')) {
+    check(![...elements(nav)].some(linksToPast), `${file}: Past Members belongs outside navigation`);
+  }
+  if (file === 'about/index.html') check(tags('a').some(linksToPast), 'About must link to Past Members');
+  if (file === 'about/index.html' || file === 'past-members/index.html') {
+    const past = file === 'past-members/index.html';
+    const articles = tags('article');
+    for (const { id, name, startYear, endYear } of faculty) {
+      const former = endYear !== null && endYear <= new Date().getFullYear();
+      const card = articles.find(n => attr(n, 'id') === id);
+      check(Boolean(card) === (former === past), `${file}: incorrect membership for ${name}`);
+      if (card) {
+        const years = `${startYear}–${former ? endYear : 'present'}`;
+        check(text(card).includes(name) && text(card).includes(years), `${file}: missing ${name} or ${years}`);
+      }
+    }
+  }
   const anchors = new Set();
   ids.set(file, anchors);
   for (const node of nodes) {

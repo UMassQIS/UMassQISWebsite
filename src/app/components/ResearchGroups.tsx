@@ -1,17 +1,35 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLocation } from 'react-router';
-import { faculty } from '../faculty';
-import { toRelativeAssetPath } from '../site-paths';
+import faculty from '../../../data/faculty.json';
+import { toRelativeAssetPath, toRelativePath } from '../site-paths';
 
-export function ResearchGroups() {
+const currentYear = new Date().getFullYear();
+
+export function ResearchGroups({ past = false }: { past?: boolean }) {
   const { pathname } = useLocation();
+  const members = faculty.filter(({ endYear }) =>
+    past === (endYear !== null && endYear <= currentYear));
 
   return (
     <section id="research-groups" aria-labelledby="research-title">
-      <h2 id="research-title" className="mb-8 text-3xl md:text-4xl">Research Groups</h2>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <h2 id="research-title" className="text-3xl md:text-4xl">
+          {past ? 'Research at UMass' : 'Research Groups'}
+        </h2>
+        {past ? (
+          <a className="flex items-center gap-2" href={toRelativePath(pathname, '/about#research-groups')}>
+            <ArrowLeft size={18} aria-hidden="true" /> Current Research Groups
+          </a>
+        ) : (
+          <a className="flex items-center gap-2" href={toRelativePath(pathname, '/past-members')}>
+            Past Members <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        )}
+      </div>
       <div className="grid gap-6 md:grid-cols-2">
-        {faculty.map(({ id, name, department, group, url, portrait, description }) => (
+        {members.map(({ id, name, department, group, portrait, startYear, endYear }) => (
           <article key={id} id={id} className="flex flex-col border scroll-mt-6 gap-5 p-5 sm:p-7">
-            <h3 className="text-xl leading-snug font-semibold sm:text-2xl">{group}</h3>
+            <h3 className="text-xl leading-snug font-semibold sm:text-2xl">{group.name}</h3>
             <div className="flex items-center gap-4">
               <img
                 src={toRelativeAssetPath(pathname, portrait)}
@@ -22,11 +40,12 @@ export function ResearchGroups() {
                 className="size-16 shrink-0 rounded-full object-cover object-top"
               />
               <div>
-                <a href={url} className="hover:underline">{name}</a>
-                <div className="text-sm text-gray-600">{department}</div>
+                <a href={group.url} className="hover:underline">{name}</a>
+                <div className="text-sm text-gray-600">{department} · {startYear}–{past ? endYear : 'present'}</div>
               </div>
             </div>
-            <p className="text-gray-800">{description}</p>
+            <p className="mb-0 text-gray-800">{group.description}</p>
+            {group.relatedLink && <a href={group.relatedLink.url}>{group.relatedLink.label}</a>}
           </article>
         ))}
       </div>

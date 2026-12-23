@@ -4,12 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { XMLParser } from 'fast-xml-parser';
-
-// arXiv author IDs from Franklin's hfun_arxiv_bibliography_amherst.
-const authors = [
-  'towsley_d_1', 'krastanov_s_1', 'rozpedek_f_1', 'niffenegger_r_1',
-  'vasseur_r_1', 'vardoyan_g_1', 'wang_c_10',
-];
+import faculty from '../data/faculty.json' with { type: 'json' };
 
 const snapshot = new URL('../data/publications.json', import.meta.url);
 const generated = new URL('../src/generated/publications.json', import.meta.url);
@@ -37,6 +32,9 @@ function validate(paper) {
   if (!Array.isArray(paper.authors) || !paper.authors.length) {
     throw new Error(`Missing authors for ${paper.id}`);
   }
+  if (!Array.isArray(paper.feedIds) || !paper.feedIds.length) {
+    throw new Error(`Missing source feeds for ${paper.id}`);
+  }
   text(paper.title);
   text(paper.abstract);
   paper.authors.forEach(text);
@@ -58,6 +56,7 @@ export function parseFeed(xml, author) {
     const doi = (entry.doi || doiLink)?.replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '');
     return validate({
       id,
+      feedIds: [author],
       title: text(entry.title),
       authors: entry.author?.map(author => text(author.name)),
       // Preserve the date shown by arXiv, even when UTC falls on the next day.
@@ -75,11 +74,29 @@ export function mergePublications(saved, fresh) {
   const papers = new Map();
   for (const paper of [...saved, ...fresh]) {
     validate(paper);
-    papers.set(paper.id, { ...papers.get(paper.id), ...paper });
+    const previous = papers.get(paper.id);
+    const feedIds = [...new Set([...(previous?.feedIds ?? []), ...paper.feedIds])].sort();
+    papers.set(paper.id, { ...previous, ...paper, feedIds });
   }
   if (!papers.size) throw new Error('Empty publication archive');
   return [...papers.values()].sort((a, b) =>
     b.published.localeCompare(a.published) || b.id.localeCompare(a.id));
+}
+
+function fullName(name) {
+  return name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+// A shared paper can be absent from one coauthor's feed. Keep every source
+// ID for initials and name variants, and recognize full names on other feeds.
+export function selectPublications(papers, members) {
+  return papers.filter(paper => {
+    const year = Number(paper.published.slice(0, 4));
+    const names = new Set(paper.authors.map(fullName));
+    return members.some(({ name, arxivId, startYear, endYear }) =>
+      year >= startYear - 1 && (endYear == null || year <= endYear + 1)
+      && (paper.feedIds.includes(arxivId) || names.has(fullName(name))));
+  });
 }
 
 async function fetchFeed(author) {
@@ -114,7 +131,7 @@ async function main() {
   const saved = JSON.parse(await readFile(snapshot, 'utf8'));
   const fresh = [];
   if (!values.offline) {
-    for (const [index, author] of authors.entries()) {
+    for (const [index, { arxivId: author }] of faculty.entries()) {
       if (index) await delay(3000);
       try {
         const entries = await fetchFeed(author);
@@ -126,7 +143,8 @@ async function main() {
       }
     }
   }
-  const papers = mergePublications(saved, fresh);
+  const papers = selectPublications(mergePublications(saved, fresh), faculty);
+  if (!papers.length) throw new Error('No publications matched the faculty appointment years');
   await writeJSON(generated, papers);
   if (update) await writeJSON(snapshot, papers);
   console.log(`${papers.length} unique publications (${fresh.length} feed entries, ${saved.length} saved).`);

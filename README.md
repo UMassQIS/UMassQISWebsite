@@ -21,7 +21,7 @@ For live editing, `npm run dev` uses the checked-in publication snapshot and ser
 | Change | Source |
 | --- | --- |
 | Homepage and main introduction | `src/app/pages/HomePage.tsx` |
-| Groups and faculty profiles | `src/app/faculty.tsx` feeds both About and People |
+| Research groups, faculty profiles and UMass years | [data/faculty.json](data/faculty.json) supplies About, Past Members and the bibliography |
 | Sponsors, campus links and navigation | `src/app/components/Sponsors.tsx`, `UMassHeader.tsx`, `Footer.tsx` and `Header.tsx` |
 | Courses, opportunities and travel | `CurriculumPage.tsx`, `WorkPage.tsx` and `VisitPage.tsx` under `src/app/pages/` |
 | Seminars and workshops | `SeminarsPage.tsx` and `WorkshopsPage.tsx` also supply `EventsPage.tsx` |
@@ -33,14 +33,22 @@ To add a page, copy a small file such as `VisitPage.tsx` under `src/app/pages/`.
 
 Use `toRelativePath(pathname, '/about#research-groups')` for internal links and `toRelativeAssetPath(pathname, 'images/name.jpg')` for public assets. The same file tree must work under both a production and a PR preview prefix. Preserve historic paths when reorganizing content. The old seminars, workshops, hiring, visit and individual workshop URLs each have their own HTML. The design proposal's `/work/` and `/events/quantum-networking-workshop/` redirect to their original UMass paths.
 
+## Faculty appointments
+
+Keep one record per person in `data/faculty.json`. The array order determines the order on each page. The `id` serves as a stable HTML anchor. The record holds a portrait, department, arXiv author ID, and a `group` with its name, website and description. Keep the evidence for appointment dates in `yearSources`.
+
+Use the first and last calendar years of the regular UMass faculty appointment. For example, Vardoyan's regular appointment began in 2023 after an adjunct appointment, and Towsley joined UMass in 1976 before moving to CS. A current member has `endYear: null`. Setting the final year moves the group to Past Members once that year is reached. About links to that page outside the main navigation.
+
 ## Publication updates
 
-`scripts/publications.mjs` requests the same seven public arXiv author Atom feeds as the Franklin site, one at a time. It validates each feed, merges records by unversioned arXiv ID and orders them by submission date. Journal references and DOI links are optional. The five most recent papers feature on the homepage. The full HTML archive has year links, individual article anchors and expandable abstracts.
+`scripts/publications.mjs` requests the public arXiv author Atom feed for each `arxivId` in the faculty records. Coverage depends on what the authors list on arXiv. Each paper retains its source feeds so the same rules apply during offline builds.
+
+The importer merges revisions and shared papers by unversioned arXiv ID. It uses the original arXiv submission year, including the entire year before the appointment through the entire year after it. Current members have no upper cutoff. A paper qualifies if any faculty coauthor is eligible. A full name on another member's feed can also establish coauthorship, even if the paper is missing from the coauthor's own feed. The five most recent papers appear on the homepage.
 
 - `npm run build:static` (also `npm run build`) refreshes the feeds and renders the site. If a feed is unavailable or malformed, it logs a warning and keeps the saved records for that feed.
-- `npm run publications -- --strict` requires all seven feeds to succeed. Follow with `npm run render` to build exactly the retrieved data.
+- `npm run publications -- --strict` requires every feed to succeed. Follow with `npm run render` to build exactly the retrieved data.
 - `npm run publications -- --update-snapshot` updates the tracked `data/publications.json` after all feeds succeed. Review the diff and commit it when refreshing the offline baseline. A normal build leaves this file alone.
-- `src/generated/publications.json` is temporary build input. Change the author list in the generator to update which feeds are followed. To retire an archived paper, review the snapshot as well as the feed sources.
+- `src/generated/publications.json` is temporary build input. After changing appointment years or adding faculty, refresh the snapshot to capture newly eligible papers for offline use.
 
 ## Build and checks
 

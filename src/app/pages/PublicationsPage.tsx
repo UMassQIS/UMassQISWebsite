@@ -12,7 +12,10 @@ export const route = {
 
 export default function PublicationsPage() {
   return (
-    <ContentPage title={route.title} description="Publications by UMass QIS faculty, collected automatically from arXiv and listed by submission date.">
+    <ContentPage
+      title={route.title}
+      description="Papers from the arXiv profiles of current and former QIS faculty, listed by first submission date. Each faculty member’s coverage includes the year before joining UMass and the year after leaving."
+    >
       <Publications teaser={false} />
     </ContentPage>
   );

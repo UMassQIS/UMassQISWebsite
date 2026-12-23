@@ -25,7 +25,7 @@ export default function WorkPage() {
         </p>
         <h2>Postdoctoral positions</h2>
         <p>
-          Contact <a href={toRelativePath(pathname, '/people')}>faculty members</a> directly
+          Contact <a href={toRelativePath(pathname, '/about#research-groups')}>faculty members</a> directly
           to ask about openings.
         </p>
         <h2>Undergraduate research</h2>

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "krastanov",
+    "name": "Stefan Krastanov",
+    "department": "CS & Physics",
+    "portrait": "images/krastanov.jpeg",
+    "startYear": 2022,
+    "endYear": null,
+    "yearSources": [
+      "https://blog.krastanov.org/staticprerenders/resume.html"
+    ],
+    "arxivId": "krastanov_s_1",
+    "group": {
+      "name": "Low-level Hardware Abstraction",
+      "url": "https://lab.krastanov.org/",
+      "description": "We work on the design, control, and optimization of quantum hardware for computation and networking, from its analog physical description up to the compilation of error-corrected logical circuitry running on it. Our research centers around leaky abstraction boundaries between the many layers of technologies making up the field of quantum computing and quantum information science."
+    }
+  },
+  {
+    "id": "niffenegger",
+    "name": "Robert Niffenegger",
+    "department": "Engineering",
+    "portrait": "images/robert_niffenegger.jpg",
+    "startYear": 2021,
+    "endYear": null,
+    "yearSources": [
+      "https://sites.google.com/view/robertniffenegger"
+    ],
+    "arxivId": "niffenegger_r_1",
+    "group": {
+      "name": "Trapped Ions and Photonics",
+      "url": "https://websites.umass.edu/rniffenegger/",
+      "description": "The UMass+ Trapped Ions and Photonics lab develops integrated technologies like photonics for trapped ion QPUs. Developing trapped ion QPUs with integrated photonics may enable the next generation of quantum hardware towards large scale quantum computers and portable operation of quantum sensors like optical clocks."
+    }
+  },
+  {
+    "id": "wang",
+    "name": "Chen Wang",
+    "department": "Physics",
+    "portrait": "images/chen_wang.jpg",
+    "startYear": 2016,
+    "endYear": 2026,
+    "yearSources": [
+      "https://inspirehep.net/files/7e7b3c0bc70c826465421deeaf86ccdf#page=11",
+      "https://cqiqc.physics.utoronto.ca/news/recent-news/faculty-profile-chen-wang/"
+    ],
+    "arxivId": "wang_c_10",
+    "group": {
+      "name": "Superconducting Circuit Devices",
+      "url": "https://websites.umass.edu/wangc/",
+      "description": "At UMass, the Wang group studied superconducting circuit devices for quantum information processing. The group worked to improve the performance of superconducting quantum bits (qubits) at both the physical and error-corrected logical levels."
+    }
+  },
+  {
+    "id": "vardoyan",
+    "name": "Gayane Vardoyan",
+    "department": "CS",
+    "portrait": "images/gayane_vardoyan.jpg",
+    "startYear": 2023,
+    "endYear": null,
+    "yearSources": [
+      "https://people.cs.umass.edu/~gvardoyan/CV/cv.pdf"
+    ],
+    "arxivId": "vardoyan_g_1",
+    "group": {
+      "name": "Quantum Network Control",
+      "url": "https://qutech.nl/lab/vardoyangroup/",
+      "description": "One focus of the group is to develop efficient entanglement distribution algorithms, often inspired both by analytical models of quantum network architectures, as well as techniques found in classical networking literature. In general, the group is interested in addressing the many challenges pertaining to distributed quantum systems, as well as seeking new quantum-enabled possibilities and applications."
+    }
+  },
+  {
+    "id": "nehra",
+    "name": "Rajveer Nehra",
+    "department": "Engineering",
+    "portrait": "images/rajveer_nehra.jpg",
+    "startYear": 2024,
+    "endYear": null,
+    "yearSources": [
+      "https://www.umass.edu/engineering/news/branlard-and-nehra"
+    ],
+    "arxivId": "nehra_r_1",
+    "group": {
+      "name": "Optical Quantum Information Science and Technology",
+      "url": "https://www.quantuminformationsystemslab.org",
+      "description": "We are a multidisciplinary team of physicists, engineers, and computer scientists working on the experimental and theoretical aspects of quantum information science and technology. Our research aims at the scalable implementation of quantum technologies at room temperature. We use quantum optics, quantum information science, and nanophotonic engineering tools to develop quantum information systems and devices for applications in computation, communication, sensing, and metrology."
+    }
+  },
+  {
+    "id": "rozpedek",
+    "name": "Filip Rozpedek",
+    "department": "CS",
+    "portrait": "images/filip_rozpedek.jpg",
+    "startYear": 2023,
+    "endYear": null,
+    "yearSources": [
+      "https://www.cics.umass.edu/news/cics-announces-five-new-faculty-hires-2022"
+    ],
+    "arxivId": "rozpedek_f_1",
+    "group": {
+      "name": "Quantum Repeater Architecture",
+      "url": "https://sites.google.com/view/filiprozpedek",
+      "description": "We work on developing novel ways of transferring quantum information over long distances and generating long distance entanglement. Our work investigates new strategies of utilizing quantum error correction in quantum repeater architectures. In particular we are interested in designing hybrid repeater schemes that combine resource-expensive error correction with more near-term techniques of remote entanglement generation, which have already been demonstrated in recent proof-of-principle experiments."
+    }
+  },
+  {
+    "id": "vasseur",
+    "name": "Romain Vasseur",
+    "department": "Physics",
+    "portrait": "images/romain_vasseur.jpg",
+    "startYear": 2017,
+    "endYear": 2024,
+    "yearSources": [
+      "https://www.umass.edu/physics/spotlights/romain-vasseur",
+      "https://sites.google.com/view/romain-vasseur/group"
+    ],
+    "arxivId": "vasseur_r_1",
+    "group": {
+      "name": "Non-equilibrium quantum dynamics",
+      "url": "https://blogs.umass.edu/rvasseur/group/",
+      "description": "At UMass, the Vasseur group studied how quantum information evolves in many-body quantum systems. The group used mappings to classical statistical mechanics to study tensor networks and random quantum circuits. Its research included the complexity of tensor network contractions and monitored dynamics, as well as decoders and classifiers for information extracted from quantum measurements."
+    }
+  },
+  {
+    "id": "towsley",
+    "name": "Don Towsley",
+    "department": "CS",
+    "portrait": "images/don_towsley.jpg",
+    "startYear": 1976,
+    "endYear": null,
+    "yearSources": [
+      "https://www.cics.umass.edu/about/directory/don-towsley"
+    ],
+    "arxivId": "towsley_d_1",
+    "group": {
+      "name": "Advanced Classical & Quantum Information Research (ACQuIRE) Lab",
+      "url": "https://acquire.cs.umass.edu/",
+      "description": "Our goal is to ACQuIRE the knowledge needed to design, analyze and manage new quantum information systems. This includes new network architectures, protocols, and algorithms for generation, distribution, and storage of multi-partite entanglement in the presence of noise that will be useful for quantum security, sensing, and computing applications. Other research topics include distributed quantum computing, performance evaluation, and quantum network tomography. We also work with experimentalists at UMass and in the NSF-funded Center for Quantum Networks.",
+      "relatedLink": {
+        "label": "Center for Quantum Networks",
+        "url": "https://cqn-erc.org/"
+      }
+    }
+  }
+]
