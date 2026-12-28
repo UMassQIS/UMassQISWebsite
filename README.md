@@ -57,6 +57,7 @@ The importer merges revisions and shared papers by unversioned arXiv ID. It chec
 ```sh
 npm run lint
 npm test
+python3 -B -m unittest discover -s tests
 npm run build:static
 ```
 
@@ -72,6 +73,10 @@ SITE_URL=https://quantumdraft.umass-amherst.org/previews/PR17/ npm run build:off
 
 ## Publishing
 
-Local builds never publish. The [GitHub workflow](.github/workflows/Deploy.yml) builds and validates a static artifact. Same-repository PRs publish into `previews/PR<number>/` on `gh-pages`. Scheduled and manually triggered runs only build. Pushes to `master` or `main` publish the contents of `dist/` to the root of `gh-pages`, preserving previews and including `CNAME`, `LICENSE` and [the Buildkite pipeline](.buildkite/pipeline.yml).
+Local builds never publish. The [GitHub workflow](.github/workflows/Deploy.yml) builds and validates a static artifact. Same-repository PRs publish into `previews/PR<number>/` on `gh-pages`. Scheduled and manually triggered runs only build. Pushes to `master` or `main` publish `dist/`, `CNAME`, `LICENSE`, the deployment scripts and a SHA-256 manifest to the root of `gh-pages`, preserving previews.
 
-Buildkite copies the branch contents onto the UMass host. It updates both standby and active in place, so keep the previous release available in Git. UMass needs ordinary directory indexes with the entire generated tree intact. The host controls which error document is served for unknown URLs.
+The GitHub push webhook starts the [UMass QIS Website pipeline](https://buildkite.com/quantumsavory/umass-qis-website) for `gh-pages`. Its dedicated Amherst worker skips superseded releases and preview-only changes. The worker checks deployment code against `master` before executing it. The Buildkite steps are configured directly from [pipeline.yml](.buildkite/pipeline.yml). If those steps change, update the pipeline settings too. The deployment key stays on the worker.
+
+The [release script](.buildkite/deploy.py) verifies the manifest and sends only public files over SSH with a pinned host key. The [installer](.buildkite/install.py) stages files under each site's setgid root to inherit the Apache group. It checks both trees before publishing, verifies standby before updating active and replaces individual files with assets first. Host dotfiles, symlinks and preview directories are preserved. Both trees receive the same release. Retain the previous build for rollback.
+
+Each deployment checks the public response body for every file and verifies the MIME types of scripts, styles, fonts and HTML. To repeat the public checks from a checkout of the deployed `gh-pages` commit, run `python3 -I .buildkite/deploy.py verify` with Python 3.10 or later. On the worker, `check` stages files and reports proposed changes without replacing anything. If deployment fails, review the Buildkite log before retrying the same release or reverting the source change on `master`.
