@@ -4,6 +4,8 @@ steps:
     key: deploy
     command: ".buildkite/deploy.py"
     branches: gh-pages
+    secrets:
+      - UMASS_QIS_SSH_KEY
     agents:
       queue: amherst
     concurrency: 1
