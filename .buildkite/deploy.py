@@ -55,12 +55,14 @@ def package(files, manifest):
 
 
 def install(payload, mode):
+    if not os.environ.get('SSH_AUTH_SOCK'):
+        raise RuntimeError('The website worker must supply an SSH agent')
     script = shlex.quote((HERE / 'install.py').read_text())
     subprocess.run([
-        'ssh', '-F', '/dev/null', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes',
+        'ssh', '-F', '/dev/null', '-o', 'BatchMode=yes', '-o', 'IdentityFile=none',
         '-o', 'ConnectTimeout=15', '-o', 'StrictHostKeyChecking=yes',
         '-o', f'UserKnownHostsFile={HERE / "known_hosts"}',
-        '-i', '/id_ed25519_private_key', 'www-quantum@prod.www.umass.edu',
+        'www-quantum@prod.www.umass.edu',
         f'python3 -I -c {script} {mode}',
     ], input=payload, check=True, timeout=180)
 
