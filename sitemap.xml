@@ -1,58 +1,15 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-<url>
-    <loc>workshops/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>2025-quantumsavory-workshop/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>visit/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>2024-qist-workshop/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>seminars/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>publications/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>hiring/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>curriculum/index.html</loc>
-    <lastmod>2025-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
+  <url><loc>https://www.umass.edu/quantum/about/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/curriculum/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/events/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/past-members/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/publications/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/2024-qist-workshop/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/2025-quantumsavory-workshop/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/seminars/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/visit/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/hiring/</loc></url>
+  <url><loc>https://www.umass.edu/quantum/workshops/</loc></url>
 </urlset>
