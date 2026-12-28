@@ -30,7 +30,14 @@ jobs:
         if: github.event_name == 'pull_request'
         run: echo "SITE_URL=https://quantumdraft.umass-amherst.org/previews/PR${{ github.event.number }}/" >> "$GITHUB_ENV"
       - name: Refresh bibliography, type-check, render and validate
-        run: npm run build:static
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            # An older offline snapshot could drop papers added by a previous daily run.
+            npm run publications -- --strict
+            npm run render
+          else
+            npm run build:static
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: site
@@ -40,7 +47,9 @@ jobs:
 
   publish:
     needs: build
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: >-
+      github.event_name == 'push' || github.event_name == 'schedule' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -61,14 +70,14 @@ jobs:
           folder: dist
           target-folder: previews/PR${{ github.event.number }}
       - name: Prepare the production release and checksum manifest
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'schedule'
         run: |
           # A previous slow build must not overwrite a newer release.
           test "$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
           cp -R .buildkite CNAME LICENSE dist/
           python3 -I .buildkite/deploy.py prepare dist
       - name: Publish to the Buildkite source branch
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'schedule'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages

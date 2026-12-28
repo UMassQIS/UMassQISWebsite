@@ -73,7 +73,9 @@ SITE_URL=https://quantumdraft.umass-amherst.org/previews/PR17/ npm run build:off
 
 ## Publishing
 
-Local builds never publish. The [GitHub workflow](.github/workflows/Deploy.yml) builds and validates a static artifact. Same-repository PRs publish into `previews/PR<number>/` on `gh-pages`. Scheduled and manually triggered runs only build. Pushes to `master` or `main` publish `dist/`, `CNAME`, `LICENSE`, the deployment scripts and a SHA-256 manifest to the root of `gh-pages`, preserving previews.
+The [GitHub workflow](.github/workflows/Deploy.yml) publishes on pushes to `master` or `main` and daily at 00:00 UTC. The daily build refreshes every arXiv feed. If any feed fails, the run stops before publication so the live bibliography keeps its most recent papers. Unchanged output needs no new deployment.
+
+Production releases publish `dist/`, `CNAME`, `LICENSE`, the deployment scripts and a SHA-256 manifest to the root of `gh-pages`, preserving previews. Same-repository PRs publish only to `previews/PR<number>/`. Local builds and manual workflow runs do not publish.
 
 The GitHub push webhook starts the [UMass QIS Website pipeline](https://buildkite.com/quantumsavory/umass-qis-website) for `gh-pages`. Its dedicated Amherst worker skips superseded releases and preview-only changes. The worker checks deployment code against `master` before executing it. The Buildkite steps are configured directly from [pipeline.yml](.buildkite/pipeline.yml). If those steps change, update the pipeline settings too. Buildkite supplies `UMASS_QIS_SSH_KEY` to the deploy step. The worker loads it into a temporary SSH agent for that job.
 
